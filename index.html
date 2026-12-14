@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicado Interno - TI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #102d46, #176b87);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: white;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  color: #18364c;
+  border-radius: 22px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 15px 45px #001b3055;
+}
+
+.tag {
+  display: inline-block;
+  background: #dceef5;
+  color: #12617e;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 { font-size: 27px; }
+
+p { line-height: 1.6; }
+
+button {
+  border: 0;
+  background: #087caa;
+  color: white;
+  padding: 16px 25px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+}
+
+button:hover { background: #075d82; }
+
+#surpresa { display: none; }
+
+.praia {
+  background: linear-gradient(
+    180deg,
+    #68d5f0 0%,
+    #b5eff5 45%,
+    #1cbbca 46%,
+    #087f9b 72%,
+    #f3d58c 73%
+  );
+  border-radius: 18px;
+  padding: 30px 12px;
+  margin-top: 20px;
+  color: #064b67;
+}
+
+.praia .emoji { font-size: 58px; }
+
+.contador {
+  font-size: 42px;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #075d82;
+}
+
+.rodape {
+  font-size: 12px;
+  color: #777;
+  margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="inicio">
+    <span class="tag">SISTEMA INTERNO • TI</span>
+
+    <h1>⚠️ COMUNICADO IMPORTANTE</h1>
+
+    <p>
+      Foi identificada uma atualização prioritária
+      relacionada à disponibilidade de um recurso humano.
+    </p>
+
+    <p><strong>É necessário consultar este comunicado.</strong></p>
+
+    <button onclick="revelar()">
+      ACESSAR COMUNICADO 🔎
+    </button>
+  </div>
+
+  <div id="surpresa">
+
+    <div class="praia">
+      <div class="emoji">🌴☀️🏖️</div>
+
+      <h1>ALERTA DA TI!</h1>
+
+      <p><strong>Uma ausência programada foi detectada!</strong></p>
+
+      <div class="contador" id="contador">--</div>
+
+      <h2>DIAS PARA AS FÉRIAS!</h2>
+
+      <p>
+        A partir de 18/12/2026,
+        esta profissional estará temporariamente offline!
+      </p>
+
+      <div class="emoji">🍹🌊😎</div>
+    </div>
+
+    <h2>😂 NÃO ABRA CHAMADOS!</h2>
+
+    <p>
+      Em caso de urgência, favor entrar em contato
+      com o departamento responsável por resolver
+      problemas sem a minha presença.
+    </p>
+
+    <p><strong>Atenciosamente,<br>
+    Uma futura ex-funcionária online! 😂</strong></p>
+
+  </div>
+
+  <div class="rodape">
+    Departamento de TI © 2026<br>
+    Sistema de monitoramento de férias v1.0
+  </div>
+
+</div>
+
+<script>
+function revelar() {
+  document.getElementById("inicio").style.display = "none";
+  document.getElementById("surpresa").style.display = "block";
+  atualizarContador();
+}
+
+const destino = new Date(2026, 11, 18, 0, 0, 0);
+
+function atualizarContador() {
+  const agora = new Date();
+  const diferenca = destino - agora;
+
+  if (diferenca <= 0) {
+    document.getElementById("contador").textContent = "É HOJE! 🎉";
+    return;
+  }
+
+  const dias = Math.floor(diferenca / 86400000);
+
+  const horas = Math.floor(
+    (diferenca % 86400000) / 3600000
+  );
+
+  const minutos = Math.floor(
+    (diferenca % 3600000) / 60000
+  );
+
+  const segundos = Math.floor(
+    (diferenca % 60000) / 1000
+  );
+
+  document.getElementById("contador").textContent =
+    `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}
+
+setInterval(atualizarContador, 1000);
+</script>
+
+</body>
+</html>
+
